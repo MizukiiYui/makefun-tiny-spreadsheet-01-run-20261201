@@ -18,12 +18,12 @@ const k=q(q(q(q(q(z,'^'),'*/'),'+-'),'&'),'<><=>=');
 return k()}
 const E=e=>({e}),Y=v=>v?.e,G=x=>isFinite(x)?x:E(e2);
 function W(t){
-const cells=new Map(),order=[];
+let cells=new Map(),order=[],C=0;
 for(const l of t.split('\n')){if(!l)continue;const[ref,s]=l.split('\t'),[c,r]=at(ref),x={};
 if(s[0]==='='){x.a=Q(s.slice(1).replaceAll('$',''));order.push([ref,c,r])}else x.v=s[0]==="'"?s.slice(1):({TRUE:true,FALSE:false})[s]??(+s==s?+s:s);
 cells.set(r*32+c,x)}
 const V=(c,r)=>{const x=cells.get(r*32+c);if(!x)return null;if(!x.a)return x.v;
-if(x.b)return E(e7);if(x.v==null){x.b=1;const v=ev(x.a);x.v=v??0;x.b=0}return x.v};
+if(x.b){C=1;return E(e7)}if(x.v==null){x.b=1;const s=C;C=0;const v=ev(x.a);x.v=C?E(e7):v??0;C=s||C;x.b=0}return x.v};
 const N=v=>{if(typeof v==='number')return v;if(v===null)return 0;if(Y(v))return v;if(typeof v==='boolean')return+v;
 const m=/^\s*([+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?)\s*(%?)\s*$/.exec(v);return m?(m[2]?+m[1]/100:+m[1]):E(e1)};
 const S=v=>typeof v==='string'?v:v===null?'':Y(v)?v:typeof v==='boolean'?(v?'TRUE':'FALSE'):''+ +v.toPrecision(15);
